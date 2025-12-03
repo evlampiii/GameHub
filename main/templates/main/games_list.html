@@ -1,0 +1,41 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Каталог игр — GameHub{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1 class="section-title">Все игры</h1>
+
+{% if games %}
+    <div class="games-grid">
+      {% for game in games %}
+        <a href="{% url 'game_detail' game.id %}" class="game-card-link">
+          <div class="game-card">
+            {% if game.image %}
+              <img src="{{ game.image.url }}" alt="{{ game.title }}" class="game-image">
+            {% else %}
+              <div class="game-image-placeholder">Нет обложки</div>
+            {% endif %}
+            <div class="game-info">
+              <h3 class="game-title">{{ game.title }}</h3>
+              <p class="game-genre">{{ game.genre }}</p>
+              <p class="game-price">{{ game.price }} ₽</p>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-games">В каталоге пока нет игр.</p>
+    <style>
+      .empty-games {
+        text-align: center;
+        font-size: 1.2rem;
+        color: #a0a0d0;
+        margin: 3rem 0;
+      }
+    </style>
+  {% endif %}
+</div>
+{% endblock %}

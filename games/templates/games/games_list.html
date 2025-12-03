@@ -1,0 +1,10 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<div class="container">
+  <h1>Каталог всех наших игр</h1>
+  {% for game in games %}
+    <p>{{ game.title }} — {{ game.price }} ₽</p>
+  {% endfor %}
+</div>
+{% endblock %}

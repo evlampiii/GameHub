@@ -1,0 +1,23 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ game.title }}{% endblock %}
+
+{% block content %}
+  <form method="post" action="{% url 'cart_add' game.id %}" style="margin: 1.5rem 0;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary btn-add-to-cart">
+      🛒 Добавить в корзину за {{ game.price }} ₽
+    </button>
+  </form>
+<div class="container game-detail">
+  <h1>{{ game.title }}</h1>
+  {% if game.image %}
+    <img src="{{ game.image.url }}" alt="{{ game.title }}" style="max-width: 100%; height: auto;">
+  {% endif %}
+  <p><strong>Жанр:</strong> {{ game.genre }}</p>
+  <p><strong>Цена:</strong> {{ game.price }} ₽</p>
+  <p><strong>Описание:</strong></p>
+  <p>{{ game.description|linebreaks }}</p>
+  <a href="{% url 'home' %}" class="btn">← Назад в каталог</a>
+</div>
+{% endblock %}

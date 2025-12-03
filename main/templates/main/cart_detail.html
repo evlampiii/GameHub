@@ -1,0 +1,41 @@
+{% extends 'main/base.html' %}
+{% load cart_extras %}
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>Ваша корзина</h1>
+  {% if cart %}
+    <table class="cart-table" style="width: 100%; border-collapse: collapse; margin: 2rem 0;">
+      <thead>
+        <tr>
+          <th>Игра</th>
+          <th>Цена</th>
+          <th>Кол-во</th>
+          <th>Итого</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart %}
+          <tr>
+            <td>{{ item.game.title }}</td>
+            <td>{{ item.game.price }} ₽</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.game.price|mul:item.quantity }} ₽</td>
+            <td>
+              <a href="{% url 'cart_remove' item.game.id %}" class="btn" style="padding: 0.3rem 0.6rem; font-size: 0.9rem;">Удалить</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <h3>Итого: {{ cart.get_total_price }} ₽</h3>
+    <a href="{% url 'home' %}" class="btn">Продолжить покупки</a>
+    <!-- Позже: кнопка "Оформить заказ" -->
+  {% else %}
+    <p>Ваша корзина пуста.</p>
+    <a href="{% url 'games_list' %}" class="btn">Выбрать игры</a>
+  {% endif %}
+</div>
+{% endblock %}

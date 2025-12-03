@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}GameStore{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'main/css/index.css' %}" />
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="/" class="logo">GameHub</a>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Главная</a>
+            <a href="{% url 'games_list' %}">Игры</a>
+            <a href="{% url 'promotions' %}">Акции</a>
+            <a href="{% url 'contacts' %}">Контакты</a>
+        </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Новинки 2025</h1>
+      <p>Открой для себя лучшие игры года — экшен, RPG, приключения и многое другое!</p>
+    </div>
+  </section>
+
+  <section class="container games-section">
+    <h2 class="section-title">Популярные игры</h2>
+    <div class="games-grid">
+      {% for game in games_photo %}
+      <a href="{% url 'game_detail' game.id %}" class="game-card-link">
+        <div class="game-card">
+          {% if game.image %}
+            <img src="{{ game.image.url }}" alt="{{ game.title }}" class="game-image">
+          {% else %}
+            <div class="game-image-placeholder">Нет обложки</div>
+          {% endif %}
+          <div class="game-info">
+            <h3 class="game-title">{{ game.title }}</h3>
+            <p class="game-genre">{{ game.genre }}</p>
+            <p class="game-price">{{ game.price }} ₽</p>
+          </div>
+        </div>
+      {% empty %}
+        <p>Пока нет игр в каталоге.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 GameHub. Все права защищены.</p>
+      <p>Сайт разработан с любовью к играм ❤️</p>
+    </div>
+  </footer>
+
+</body>
+</html>
